@@ -1,0 +1,29 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Lets the user session's lightsd write exactly the light files its device
+# description lists (`lightsd --writable`), and nothing else.
+#
+# Runs as root once Android has booted: the vendor init chowns some LED
+# files to system:system during its own boot, which would undo anything
+# done earlier.
+
+conf=/etc/lightsd/lightsd.conf
+group=$(sed -n 's/^[[:space:]]*group[[:space:]]*=[[:space:]]*//p' "$conf" 2>/dev/null | tail -n 1)
+group=${group:-users}
+
+i=0
+while [ "$(getprop sys.boot_completed 2>/dev/null)" != "1" ] && [ $i -lt 180 ]; do
+    sleep 1
+    i=$((i + 1))
+done
+sleep 2
+
+status=0
+for path in $(lightsd --writable); do
+    if chgrp "$group" "$path" && chmod g+w "$path"; then
+        echo "lightsd-permissions: $path writable by $group"
+    else
+        status=1
+    fi
+done
+exit $status

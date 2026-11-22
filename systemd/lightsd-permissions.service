@@ -1,0 +1,13 @@
+[Unit]
+Description=Let the user session drive the notification lights
+After=droid-hal-init.service
+Wants=droid-hal-init.service
+ConditionPathExists=/etc/lightsd/lightsd.conf
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/lightsd/lightsd-permissions
+
+[Install]
+WantedBy=multi-user.target

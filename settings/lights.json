@@ -1,0 +1,14 @@
+{
+    "entries": [
+        {
+            "path": "system_settings/look_and_feel/lights",
+            "type": "page",
+            "title": "Lights",
+            "order": 315,
+            "icon": "image://theme/icon-m-notifications",
+            "params": {
+                "source": "/usr/share/jolla-settings/pages/lights/LightsPage.qml"
+            }
+        }
+    ]
+}

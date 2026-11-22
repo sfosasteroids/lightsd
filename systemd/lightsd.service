@@ -1,0 +1,13 @@
+[Unit]
+Description=Notification lights (calls, notifications, charging)
+Requires=dbus.socket
+After=pre-user-session.target lipstick.service
+ConditionPathExists=/etc/lightsd/lightsd.conf
+
+[Service]
+ExecStart=/usr/bin/lightsd
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=post-user-session.target
